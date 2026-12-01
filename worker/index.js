@@ -12,9 +12,13 @@ const GOOGLE_VERIFICATION = {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    if (GOOGLE_VERIFICATION[pathname]) {
-      return new Response(GOOGLE_VERIFICATION[pathname], {
-        headers: { "content-type": "text/html; charset=utf-8" },
+    // Accept the file with or without ".html" / a trailing slash, in case a browser trims it.
+    const key = Object.keys(GOOGLE_VERIFICATION).find(
+      (k) => pathname === k || pathname === k.replace(/\.html$/, "") || pathname === k.replace(/\.html$/, "/"),
+    );
+    if (key) {
+      return new Response(GOOGLE_VERIFICATION[key], {
+        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
       });
     }
     return env.ASSETS.fetch(request);
