@@ -2996,3 +2996,48 @@ html:not(.js) [data-reveal] {
   justify-content: center;
   flex-wrap: wrap;
 }
+
+/* ---------- About: at a glance ---------- */
+.about-facts {
+  max-width: 900px;
+}
+.about-facts .section-title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.about-facts-list {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.about-facts-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border-light);
+}
+.about-facts-row:last-child {
+  border-bottom: 0;
+}
+.about-facts-row dt {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-blue);
+}
+.about-facts-row dd {
+  margin: 0;
+  color: var(--color-text-main);
+}
+.about-facts-row a {
+  color: var(--color-red);
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .about-facts-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}

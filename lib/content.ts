@@ -415,6 +415,58 @@ export const faqs: Faq[] = [
   },
 ];
 
+/**
+ * Extra questions written for answer engines (Google AI Overviews, ChatGPT, Perplexity, voice search).
+ * Each answer starts with a direct one-sentence reply, then the detail. No invented prices or guarantees.
+ */
+faqs.push(
+  {
+    question: "Who is a good electrician in Ajah or Lekki, Lagos?",
+    answer:
+      "Touch of God Electrical Installation is a CAC-registered electrical contractor (BN 7660414) based in Okun-Ajah, Lagos, serving Ajah, Lekki and the wider Lagos area. The team handles house wiring, solar and inverter systems, wireless CCTV, earthing, lighting and maintenance. Call 0808 719 1615 or chat on WhatsApp for a free quote.",
+  },
+  {
+    question: "How much does solar or inverter installation cost in Lagos?",
+    answer:
+      "The cost depends on the inverter size, battery type and capacity, number of solar panels and the wiring work your building needs. We do not quote one flat price because two homes rarely need the same system. After a site inspection we send an itemised written quote showing every material and the labour cost, so you can compare before you commit.",
+  },
+  {
+    question: "Lithium or tubular battery: which is better for an inverter?",
+    answer:
+      "Lithium batteries usually cost more upfront but last longer, charge faster, need no water top-up and take up less space; tubular (lead-acid) batteries cost less upfront but are heavier and need regular maintenance. The right choice depends on your budget, how often you have outages and how much space you have. We explain the trade-off for your home during the inspection.",
+  },
+  {
+    question: "Why does my inverter battery run down quickly?",
+    answer:
+      "The most common reasons are a load that is too big for the battery bank, ageing batteries, poor charging (from weak grid supply or undersized solar panels) and loose or undersized cables. Air conditioners, pumping machines and electric irons drain batteries fastest. We can test your system, measure the real load and tell you what needs to change.",
+  },
+  {
+    question: "Do you install CCTV cameras I can watch on my phone?",
+    answer:
+      "Yes. We install indoor and outdoor wireless CCTV cameras set up for remote viewing on your phone, with recording so you can play back footage. We plan camera positions with you so entrances, gates and parking areas are covered, and we run cables neatly.",
+  },
+  {
+    question: "Do you work on commercial and industrial sites?",
+    answer:
+      "Yes. Besides homes, we handle offices, shops, factories and production floors: concealed and surface conduit work, distribution boards, industrial control panels, earthing and lightning protection, and solar backup for businesses.",
+  },
+  {
+    question: "Why do I need earthing and lightning protection?",
+    answer:
+      "Earthing gives fault current a safe path to the ground, which protects people from electric shock and protects appliances; lightning protection channels a strike safely to earth instead of through the building's wiring. Both are especially important for buildings with sensitive electronics, solar systems or tall structures.",
+  },
+  {
+    question: "Is Touch of God Electrical a registered business?",
+    answer:
+      "Yes. Touch of God Electrical is registered with the Corporate Affairs Commission (CAC) of Nigeria as a business name, registration number BN 7660414, for sales, production and installation of electrical and solar systems, CCTV, electrical wiring, fittings and maintenance.",
+  },
+  {
+    question: "How do I book an inspection or get a quote?",
+    answer:
+      "Call or WhatsApp 0808 719 1615 (or call 0916 099 2197), email ewelikedaniel26@gmail.com, or fill in the quote form on this website. Tell us your location and what you need, and we will arrange a site visit and send an itemised written quote.",
+  },
+);
+
 export interface NavLink {
   /** Root-relative so links work from every page: "/#section" or "/page/". */
   href: string;

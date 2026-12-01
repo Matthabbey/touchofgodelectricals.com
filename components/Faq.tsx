@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, m } from "motion/react";
+import { m } from "motion/react";
 import { faqs } from "@/lib/content";
 import { waLink } from "@/lib/site-config";
 import { Icon } from "./Icons";
@@ -46,23 +46,20 @@ function FaqItem({
           </m.span>
         </button>
       </h3>
-      <AnimatePresence initial={false}>
-        {open ? (
-          <m.div
-            key="panel"
-            id={panelId}
-            className="faq-answer-collapse"
-            role="region"
-            aria-labelledby={btnId}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ height: { duration: 0.35, ease: EASE }, opacity: { duration: 0.25 } }}
-          >
-            <div className="faq-answer-inner">{answer}</div>
-          </m.div>
-        ) : null}
-      </AnimatePresence>
+      {/* The answer is always in the HTML (just collapsed) so Google and AI answer engines can read every answer. */}
+      <m.div
+        id={panelId}
+        className="faq-answer-collapse"
+        role="region"
+        aria-labelledby={btnId}
+        aria-hidden={!open}
+        initial={false}
+        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+        style={{ overflow: "hidden" }}
+        transition={{ height: { duration: 0.35, ease: EASE }, opacity: { duration: 0.25 } }}
+      >
+        <div className="faq-answer-inner">{answer}</div>
+      </m.div>
     </RevealItem>
   );
 }

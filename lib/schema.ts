@@ -35,6 +35,19 @@ export function buildLocalBusinessJsonLd() {
       propertyID: "CAC Business Name Registration",
       value: siteConfig.cacNumber,
     },
+    knowsAbout: [
+      "Electrical installation",
+      "House wiring",
+      "Solar power systems",
+      "Hybrid inverters",
+      "Lithium and tubular inverter batteries",
+      "Wireless CCTV",
+      "Earthing and lightning protection",
+      "Interior lighting",
+      "Home automation",
+      "Industrial conduit wiring",
+      "Distribution boards",
+    ],
     description:
       "Electrical contractor in Okun-Ajah, Lagos offering electrical installation, solar and inverter systems, wireless CCTV, interior lighting, earthing and lightning protection, automation and home electrical maintenance.",
     address: {
@@ -77,6 +90,16 @@ export function buildLocalBusinessJsonLd() {
         },
       })),
     },
+  };
+}
+
+/** The 4-step process as a HowTo, so answer engines can quote "how to get an installation done". */
+export function buildHowToJsonLd(steps: { title: string; text: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: `How to get an electrical, solar or CCTV installation from ${siteConfig.brandName}`,
+    step: steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title, text: s.text })),
   };
 }
 

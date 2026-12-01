@@ -43,3 +43,33 @@ After any change: `npm run build` then `npx wrangler deploy`.
 - Rich results test: https://search.google.com/test/rich-results (paste the home page URL)
 - Share preview: paste the site link into WhatsApp — the new red/blue preview image should show.
 - Search Console → Performance shows which searches bring visitors (allow 2–4 weeks).
+
+---
+
+# AEO (Answer Engine Optimisation)
+
+Goal: get the business named and quoted by Google AI Overviews, ChatGPT, Perplexity, Claude, Copilot and voice assistants.
+
+## What is done on the website
+
+| Item | Where |
+| --- | --- |
+| All FAQ answers are now in the page HTML (before, only the open one was), so AI crawlers can read every answer | `components/Faq.tsx` |
+| 9 new answer-first FAQs: best electrician in Ajah/Lekki, solar/inverter cost, lithium vs tubular, battery draining fast, phone CCTV, commercial work, earthing, CAC registration, how to book | `lib/content.ts` |
+| "At a glance" facts table on the About page (who, where, registration, services, contact) | `components/about/AboutFacts.tsx` |
+| `llms.txt`: a plain-text summary of the business for AI assistants | `public/llms.txt` |
+| AI crawlers explicitly allowed (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended, Bingbot…) | `app/robots.ts` |
+| Extra structured data: FAQPage (15 Q&As), HowTo (the 4-step process), `knowsAbout` topics | `lib/schema.ts` |
+
+## Off-site (this matters as much as the website)
+
+1. **Same details everywhere.** AI tools trust a business more when the name, phone and address match across Google Business Profile, Facebook, Instagram, X and directories.
+2. **Google Business Profile + reviews.** AI Overviews and ChatGPT pull heavily from Google/Bing business listings and review text. Ask clients to mention the service and area in their review ("solar installation in Lekki").
+3. **Bing Places** (bingplaces.com): ChatGPT and Copilot search use Bing. Import from Google Business Profile.
+4. **Mentions on other sites**: Nairaland threads, local directories, estate WhatsApp/Facebook groups, YouTube videos of jobs with descriptive titles.
+5. **Keep adding Q&As** when customers ask something new: add it to `faqs` in `lib/content.ts`. Start each answer with a one-sentence direct answer.
+
+## How to check
+
+- Ask ChatGPT (with search), Perplexity and Google: "electrician in Ajah Lagos", "solar installer Lekki", "who installs CCTV in Ajah". Check monthly; it can take weeks to months.
+- Open https://www.touchofgodelectricals.com/llms.txt and /robots.txt to confirm they are live.

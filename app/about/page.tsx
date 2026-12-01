@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AboutHero from "@/components/about/AboutHero";
 import AboutIntro from "@/components/about/AboutIntro";
+import AboutFacts from "@/components/about/AboutFacts";
 import AboutGallery from "@/components/about/AboutGallery";
 import AboutVideos from "@/components/about/AboutVideos";
 import AboutCta from "@/components/about/AboutCta";
@@ -51,6 +52,7 @@ export default function AboutPage() {
       />
       <AboutHero />
       <AboutIntro />
+      <AboutFacts />
       <AboutGallery photos={aboutContent.gallery} />
       <AboutVideos />
       <AboutCta />

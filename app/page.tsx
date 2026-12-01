@@ -8,12 +8,13 @@ import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import JsonLd from "@/components/JsonLd";
-import { buildFaqJsonLd, buildLocalBusinessJsonLd, buildWebsiteJsonLd } from "@/lib/schema";
+import { buildFaqJsonLd, buildHowToJsonLd, buildLocalBusinessJsonLd, buildWebsiteJsonLd } from "@/lib/schema";
+import { steps } from "@/lib/content";
 
 export default function HomePage() {
   return (
     <main id="main">
-      <JsonLd data={[buildLocalBusinessJsonLd(), buildWebsiteJsonLd(), buildFaqJsonLd()]} />
+      <JsonLd data={[buildLocalBusinessJsonLd(), buildWebsiteJsonLd(), buildFaqJsonLd(), buildHowToJsonLd(steps)]} />
       <Hero />
       <TrustStrip />
       <Services />
