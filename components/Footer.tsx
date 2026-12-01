@@ -108,7 +108,7 @@ export default function Footer() {
 
         <div className="footer-bottom-bar">
           <p style={{ color: "#CBD5E1" }}>
-            © {year} {siteConfig.brandName}. All rights reserved.
+            © {year} {siteConfig.brandName}. CAC Reg. {siteConfig.cacNumber}. All rights reserved.
           </p>
           <p className="footer-disclaimer-note">
             Opening hours, the project gallery illustrations and the sample reviews on this site are placeholders until

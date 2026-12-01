@@ -54,3 +54,12 @@ The form validates in the browser and shows a success summary with a **Send on W
 - **Cloudflare Workers** (current host): `wrangler.jsonc` serves `out/` as static assets. In the Cloudflare dashboard the build command is `npm run build` and the deploy command is `npx wrangler deploy`. Do not let Cloudflare's auto-config add OpenNext; the site is a static export and has no `.next/standalone` server bundle. To deploy from your machine: `npx wrangler login` once, then `npm run build; npx wrangler deploy`.
 - **Vercel**: push the repo to GitHub and import it; the static export is detected automatically.
 - **Any static host**: run `npm run build` and upload the contents of `out/`.
+
+## Business documents
+
+| Folder | Contents |
+| --- | --- |
+| `letterhead/` | Company letterhead (Word + PDF) |
+| `business-card/` | Business card for Ewelike Daniel, CEO. Send `…PRINT-3mm-bleed.pdf` to the printer (3.5 × 2 in, 2 pages: front and back). PNGs are 600 dpi for WhatsApp/social. |
+| `invoice/` | Invoice templates. `.xlsx` auto-calculates amounts, VAT, total and balance due (yellow cells = fill in; see the "How to use" tab). `.docx` is the same layout for typing by hand. Save as PDF to send. |
+| `SEO-GUIDE.md` | What was done for SEO and the next steps (Google Business Profile, Search Console, reviews). |

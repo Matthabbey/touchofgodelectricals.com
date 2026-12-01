@@ -43,3 +43,6 @@ next-env.d.ts
 # cloudflare wrangler
 /.wrangler/
 .dev.vars*
+
+# local snapshot used for build checks
+.src-snapshot.tgz

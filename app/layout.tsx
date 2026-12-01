@@ -30,15 +30,27 @@ const kaushan = Kaushan_Script({
   display: "swap",
 });
 
-const title = `Electrical Installation, Solar & CCTV in ${siteConfig.addressLocality} | ${siteConfig.brandName}`;
-const description = `${siteConfig.brandName} is an electrical contractor in ${siteConfig.addressLocality} offering electrical installation, solar and inverter installation, wireless CCTV installation, earthing and lightning protection, interior lighting and home electrical maintenance. Request a free quote or chat on WhatsApp.`;
+const title = `Electrician in Lagos: Solar, Inverter & CCTV | ${siteConfig.shortName}`;
+const description = `Trusted electrician in Ajah, Lekki and across Lagos. House wiring, solar & inverter installation, wireless CCTV, earthing, lighting and maintenance. CAC-registered. Free quote: ${siteConfig.phoneDisplay}.`;
+const ogImage = { url: "/images/og-image.jpg", width: 1200, height: 630, alt: `${siteConfig.brandName}: electrical, solar and CCTV installation in Lagos` };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title,
+  title: { default: title, template: `%s | ${siteConfig.shortName}` },
   description,
   keywords: seoKeywords,
   applicationName: siteConfig.brandName,
+  authors: [{ name: siteConfig.brandName, url: siteConfig.siteUrl }],
+  creator: siteConfig.brandName,
+  publisher: siteConfig.brandName,
+  category: "Electrical contractor",
+  formatDetection: { telephone: true, email: true, address: true },
+  // After verifying in Google Search Console / Bing Webmaster Tools, paste the codes here:
+  // verification: { google: "xxxxxxxx", other: { "msvalidate.01": "xxxxxxxx" } },
+  other: {
+    "geo.region": "NG-LA",
+    "geo.placename": "Okun-Ajah, Lagos",
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -47,15 +59,19 @@ export const metadata: Metadata = {
     siteName: siteConfig.brandName,
     title,
     description,
-    images: [{ url: "/images/logo-full.jpg", width: 514, height: 363, alt: `${siteConfig.brandName} logo` }],
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/images/logo-full.jpg"],
+    images: [ogImage.url],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
 };
 
 export const viewport: Viewport = {
@@ -66,7 +82,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${inter.variable} ${kaushan.variable}`} suppressHydrationWarning>
+    <html lang="en-NG" className={`${poppins.variable} ${inter.variable} ${kaushan.variable}`} suppressHydrationWarning>
       <body>
         {/* Marks JS as available before first paint so fade-in content is never hidden without it. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

@@ -7,18 +7,13 @@ import Projects from "@/components/Projects";
 import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
-import { buildLocalBusinessJsonLd } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
+import { buildFaqJsonLd, buildLocalBusinessJsonLd, buildWebsiteJsonLd } from "@/lib/schema";
 
 export default function HomePage() {
-  const jsonLd = buildLocalBusinessJsonLd();
-
   return (
     <main id="main">
-      <script
-        type="application/ld+json"
-        // JSON-LD is generated from our own typed config, not user input.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={[buildLocalBusinessJsonLd(), buildWebsiteJsonLd(), buildFaqJsonLd()]} />
       <Hero />
       <TrustStrip />
       <Services />

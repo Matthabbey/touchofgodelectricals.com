@@ -6,8 +6,10 @@ import AboutVideos from "@/components/about/AboutVideos";
 import AboutCta from "@/components/about/AboutCta";
 import { aboutContent } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
+import JsonLd from "@/components/JsonLd";
+import { buildBreadcrumbJsonLd } from "@/lib/schema";
 
-const title = `About ${siteConfig.brandName} | Electrical, Solar & CCTV Installers in ${siteConfig.addressLocality}`;
+const title = "About Us: Electricians in Ajah, Lagos";
 const description = `Meet the ${siteConfig.shortName} team: electrical installation, solar and inverter systems, wireless CCTV and maintenance in ${siteConfig.addressLocality}. See photos and videos from recent jobs and learn how we work.`;
 
 export const metadata: Metadata = {
@@ -41,6 +43,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main id="main">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about/" },
+        ])}
+      />
       <AboutHero />
       <AboutIntro />
       <AboutGallery photos={aboutContent.gallery} />

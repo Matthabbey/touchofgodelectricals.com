@@ -558,11 +558,26 @@ export const aboutContent = {
 };
 
 export const seoKeywords: string[] = [
-  "electrical installation Lagos",
-  "solar and inverter installation Lagos",
-  "CCTV installation Lagos",
-  "earthing and lightning protection",
   "electrician in Lagos",
+  "electrical installation Lagos",
   "electrical contractor Lagos",
+  "electrician in Ajah",
+  "electrician in Lekki",
+  "solar installation Lagos",
+  "solar panel installation Lekki",
+  "inverter installation Lagos",
+  "inverter and battery installation Ajah",
+  "hybrid inverter installation Lagos",
+  "CCTV installation Lagos",
+  "wireless CCTV installation Lekki",
   "house wiring Lagos",
+  "industrial conduit wiring Lagos",
+  "earthing and lightning protection Lagos",
+  "interior lighting installation Lagos",
+  "smart home automation Lagos",
+  "electrical maintenance Lagos",
+  "Touch of God Electrical",
 ];
+
+/** Areas named in structured data (areaServed). Keep to places the team really covers. */
+export const serviceAreaNames: string[] = ["Lagos", "Ajah", "Lekki"];

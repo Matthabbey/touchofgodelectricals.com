@@ -12,7 +12,7 @@ export const siteConfig = {
   tagline: "Powering Homes and Industries Safely",
 
   /** Public site URL once deployed (used for SEO metadata and schema). */
-  siteUrl: "https://example.com", // [PLACEHOLDER] e.g. https://touchofgodelectrical.com
+  siteUrl: "https://www.touchofgodelectricals.com",
 
   /** Main phone line. phoneRaw must be digits with country code, no spaces. */
   phoneDisplay: "0808 719 1615",
@@ -34,6 +34,13 @@ export const siteConfig = {
   addressLocality: "Lagos", // swap in the real city if different
   addressRegion: "Lagos State",
   addressCountry: "NG",
+
+  /** CAC business name registration number (from the registration certificate). */
+  cacNumber: "BN 7660414",
+
+  /** Owner / CEO, used on the business card, invoices and structured data. */
+  ownerName: "Ewelike Daniel",
+  ownerTitle: "CEO",
 
   /** Areas the team covers. Swap "Lagos" for the real service area. */
   serviceAreas: "Okun-Ajah and the wider Lagos area, Nigeria",
