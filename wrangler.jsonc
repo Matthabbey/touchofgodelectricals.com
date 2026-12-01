@@ -11,6 +11,9 @@
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
+    // Browsers (page navigations) would otherwise get the 404 page straight from the
+    // static assets without ever reaching the Worker. Send the Google file to the Worker first.
+    "run_worker_first": ["/google*"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
