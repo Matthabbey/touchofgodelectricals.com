@@ -45,8 +45,8 @@ export const metadata: Metadata = {
   publisher: siteConfig.brandName,
   category: "Electrical contractor",
   formatDetection: { telephone: true, email: true, address: true },
-  // After verifying in Google Search Console / Bing Webmaster Tools, paste the codes here:
-  // verification: { google: "xxxxxxxx", other: { "msvalidate.01": "xxxxxxxx" } },
+  // Search engine ownership checks. Google is verified with the file in worker/; Bing uses this meta tag.
+  verification: { other: { "msvalidate.01": "D16298D4B1F1DE395853E863302149A7" } },
   other: {
     "geo.region": "NG-LA",
     "geo.placename": "Okun-Ajah, Lagos",
