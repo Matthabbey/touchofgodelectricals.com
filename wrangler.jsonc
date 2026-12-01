@@ -1,12 +1,16 @@
-﻿{
+{
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "touchofgodelectricals-com",
   "compatibility_date": "2026-10-23",
+  // Small Worker that answers the Google Search Console verification file, then hands
+  // every other request to the static assets below.
+  "main": "worker/index.js",
   // The site is a Next.js static export (output: "export" in next.config.ts).
   // `npm run build` writes it to ./out, and Workers serves that folder as static assets.
   // No OpenNext / server runtime is needed.
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
